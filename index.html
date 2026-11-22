@@ -396,6 +396,15 @@ const EMBLEM = {
     <rect x="206" y="128" width="84" height="44" fill="none" stroke="var(--ink)" stroke-width="2" stroke-dasharray="5 4"/>
     ${[[220,140],[238,152],[256,136],[272,158],[248,164]].map(([x,y],i)=>`<circle cx="${x}" cy="${y}" r="${i%2?2:3.5}" fill="var(--muted)"/>`).join("")}
     <text x="248" y="196" text-anchor="middle" font-family="var(--f-mono)" font-size="10" fill="var(--muted)">?</text></svg>`,
+  file10:`<svg class="emb" viewBox="0 0 320 200" aria-hidden="true"><rect width="320" height="200" fill="var(--paper)"/>
+    <rect x="40" y="96" width="150" height="70" fill="var(--sheet)" stroke="var(--ink)" stroke-width="2"/>
+    <path d="M28 98 L115 52 L202 98Z" fill="var(--ink)"/><path d="M34 94 Q60 80 82 78 Q100 64 115 58 Q132 66 150 76 Q176 82 196 94 Q150 88 115 90 Q74 88 34 94Z" fill="var(--sheet)" stroke="var(--muted)"/>
+    <rect x="66" y="118" width="22" height="28" fill="var(--paper)" stroke="var(--ink)"/><rect x="104" y="118" width="22" height="48" fill="var(--line)" stroke="var(--ink)"/><rect x="142" y="118" width="22" height="28" fill="var(--paper)" stroke="var(--ink)"/>
+    <line x1="0" y1="166" x2="320" y2="166" stroke="var(--ink)" stroke-width="2"/>
+    <circle cx="250" cy="74" r="30" fill="var(--tag)" stroke="var(--ink)" stroke-width="2"/><circle cx="250" cy="74" r="23" fill="none" stroke="var(--tag-ink)" stroke-dasharray="2 3"/>
+    <text x="250" y="80" text-anchor="middle" font-family="var(--f-display)" font-size="16" fill="var(--tag-ink)">?</text>
+    ${[[210,186],[226,178],[242,188],[258,180],[274,190],[290,182]].map(([x,y],i)=>`<ellipse cx="${x}" cy="${y}" rx="5" ry="3" transform="rotate(${i%2?-20:20} ${x} ${y})" fill="var(--muted)"/>`).join("")}
+    ${[[30,30],[70,20],[160,24],[200,40],[300,30],[290,130],[20,70]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="2.5" fill="var(--muted)"/>`).join("")}</svg>`,
   soon:`<svg class="emb" viewBox="0 0 320 200" aria-hidden="true"><rect width="320" height="200" fill="var(--paper)"/>
     <rect x="110" y="40" width="100" height="140" fill="none" stroke="var(--muted)" stroke-width="2" stroke-dasharray="6 5"/>
     ${[0,1,2,3].map(r=>[0,1,2].map(c=>`<rect x="${122+c*28}" y="${54+r*30}" width="18" height="18" fill="${(r+c)%3===0?"var(--tag)":"none"}" stroke="var(--muted)"/>`).join("")).join("")}
@@ -1706,8 +1715,206 @@ const FILE09 = {
   ending:`<h3>真相</h3><p>東條は、天文同好会で古い観測記録を読むのを何よりの楽しみにしていた。この秋、天文台に残る初代台長の観測ノートを読み進めるうち、昭和六年の冬のある晩に「見なれぬ星あり」と書かれた一行を見つけた。どの記録にも残っていない、ひと晩だけの明るい星。急いで『冬の星図』を見に行くと、オリオン座の近くに、鉛筆で描いた小さな丸と日付が、うっすら残っていた。</p><p>ところが星図は、紙を洗い、墨を描き直す修復に出されることが決まっていた。洗えば、鉛筆の跡は消える。東條は久世に延期を頼んだが、来春の展示に間に合わないと断られた。修復家の柚木の予定は、11月22日しか空いていなかった。</p><p>観望会の夜、東條は21時に図書室へ入り、星図を持ち出した。22時40分、ドームのはしごから屋上へ上がり、湿気の入らない北天カメラの箱の中に、星図を油紙で包んで差しこんだ。春の手入れまで、誰も開けない場所だった。そしてケースに、天文台の中にあるものだけで解ける謎を残した。謎がとけるころには修復の日は過ぎていて、星図を見つけた人は、星図のすみずみまでよく見るだろう、と考えたのだ。</p><p>誤算は、自分がそのカメラの前に立ったことだった。一晩じゅう北の空を見ていた証人は、20分のあいだだけ、何も写していなかった。</p><p>鉛筆の丸は、そのまま残された。修復は、鉛筆の跡を傷めないやり方に改められ、東條は初代のノートと星図を照らし合わせる調べ物を、久世と一緒に続けている。</p><p>FILE 09、解決。おつかれさまでした、捜査官。</p>`
 };
 
-const FILES = [FILE01, FILE02, FILE03, FILE04, FILE05, FILE06, FILE07, FILE08, FILE09];
-const NEXT = { no:"FILE 10", title:"雪の駅舎の偽金貨", genre:"偽造された金貨", date:"2026-11-29T10:00:00+09:00" };
+/* ============ FILE 10 ============ */
+/* 第一章：折り目のある紙と、字ならべ盤 */
+const SHEET10 = ["0,0","0,1","0,2","0,5","0,7","1,1","1,3","1,4","1,5","1,6","2,0","2,1","2,4","2,6","3,2","3,3","3,4","3,5","3,7"];
+const stamp10 = (x,y,s=1) => `<g transform="translate(${x} ${y}) scale(${s})"><circle r="14" fill="none" stroke="var(--stamp)" stroke-width="2"/><circle r="10.5" fill="none" stroke="var(--stamp)" stroke-width=".8"/><text y="5" text-anchor="middle" font-family="var(--f-display)" font-size="14" fill="var(--stamp)">鳴</text></g>`;
+const sheet10SVG = (()=>{
+  const X = c => 14 + c*40, Y = r => 38 + r*40;
+  const grid = [...Array(9)].map((_,i)=>`<line x1="${X(i)}" y1="${Y(0)}" x2="${X(i)}" y2="${Y(4)}" stroke="var(--line)" stroke-width="1"/>`).join("")
+    + [...Array(5)].map((_,i)=>`<line x1="${X(0)}" y1="${Y(i)}" x2="${X(8)}" y2="${Y(i)}" stroke="var(--line)" stroke-width="1"/>`).join("");
+  const holes = SHEET10.map(k=>{ const [r,c] = k.split(",").map(Number); return `<circle cx="${X(c)+20}" cy="${Y(r)+20}" r="9" fill="var(--ink)"/>`; }).join("");
+  return `<svg class="plan" style="max-width:420px" viewBox="0 0 380 210" role="img" aria-label="ます目を刷った薄い紙。横8列、縦4段。真ん中、4列目と5列目のあいだに、縦に一本の折り目がある。右上の角の外に、赤い丸い印。黒い丸は穴で、1段目は1・2・3・6・8列目、2段目は2・4・5・6・7列目、3段目は1・2・5・7列目、4段目は3・4・5・6・8列目にあいている。">
+    <rect x="6" y="8" width="340" height="196" fill="var(--paper)" stroke="var(--ink)" stroke-width="1.5"/>
+    ${grid}${holes}
+    <line x1="${X(4)}" y1="14" x2="${X(4)}" y2="200" stroke="var(--muted)" stroke-width="1.6" stroke-dasharray="6 4"/>
+    <text x="${X(4)}" y="26" text-anchor="middle" font-family="var(--f-body)" font-size="10" fill="var(--muted)">折り目</text>
+    ${stamp10(362,24)}</svg>`;
+})();
+const BOARD10 = ["ばふいる","いててん","ゆのんき","びんたな"];
+const board10SVG = (()=>{
+  const X = c => 14 + c*40, Y = r => 38 + r*40;
+  const cells = BOARD10.map((row,r)=>[...row].map((k,c)=>`<rect x="${X(c)}" y="${Y(r)}" width="40" height="40" fill="var(--sheet)" stroke="var(--ink)" stroke-width="1"/><text x="${X(c)+20}" y="${Y(r)+27}" text-anchor="middle" font-family="var(--f-display)" font-size="20" fill="var(--ink)">${k}</text>`).join("")).join("");
+  return `<svg width="220" height="210" viewBox="0 0 220 210" role="img" aria-label="待合室の字ならべ盤。4段4列。1段目：ば・ふ・い・る。2段目：い・て・て・ん。3段目：ゆ・の・ん・き。4段目：び・ん・た・な。右上の角の外に、紙と同じ赤い丸い印。">
+    <rect x="4" y="8" width="190" height="196" fill="var(--paper)" stroke="var(--ink)" stroke-width="1.5"/>${cells}${stamp10(196,24)}</svg>`;
+})();
+
+/* 第二章：天秤のメモ */
+function bal10SVG(L, R, t){
+  const ang = (t===null?0:t)*8*Math.PI/180, dx = 58*Math.cos(ang), dy = 58*Math.sin(ang);
+  const ends = [[100-dx, 30-dy, L], [100+dx, 30+dy, R]];
+  const lab = t===null ? "結果はにじんで読めない" : t>0 ? "右の皿が下がっている" : t<0 ? "左の皿が下がっている" : "つり合っている";
+  return `<svg viewBox="0 0 200 120" role="img" aria-label="天秤。左の皿に${L.join("・")}番、右の皿に${R.join("・")}番。${lab}">
+    <path d="M100 30 L87 104 H113Z" fill="var(--line)"/><line x1="70" y1="104" x2="130" y2="104" stroke="var(--ink)" stroke-width="2"/>
+    <line x1="${100-dx}" y1="${30-dy}" x2="${100+dx}" y2="${30+dy}" stroke="var(--ink)" stroke-width="3"/><circle cx="100" cy="30" r="4" fill="var(--stamp)"/>
+    ${ends.map(([x,y,a]) => `<line x1="${x}" y1="${y}" x2="${x-24}" y2="${y+36}" stroke="var(--muted)"/><line x1="${x}" y1="${y}" x2="${x+24}" y2="${y+36}" stroke="var(--muted)"/>
+      <path d="M${x-34} ${y+36} H${x+34} Q${x} ${y+48} ${x-34} ${y+36}Z" fill="var(--sheet)" stroke="var(--ink)"/>
+      ${a.map((n,i)=>`<circle cx="${x-24+i*16}" cy="${y+28}" r="7.5" fill="var(--tag)" stroke="var(--ink)" stroke-width=".8"/><text x="${x-24+i*16}" y="${y+31.5}" text-anchor="middle" font-family="var(--f-mono)" font-size="9" fill="var(--tag-ink)">${n}</text>`).join("")}`).join("")}
+    ${t===null ? `<ellipse cx="100" cy="52" rx="62" ry="34" fill="var(--muted)" opacity=".55"/><ellipse cx="128" cy="38" rx="30" ry="20" fill="var(--muted)" opacity=".4"/>` : ""}</svg>`;
+}
+
+/* 第三章：木の貨車 */
+const CARS10 = [
+  {k:"ご",t:"有蓋",s:1,w:4},{k:"う",t:"タンク",s:1,w:2,snow:1},{k:"せ",t:"無蓋",s:1,w:2},{k:"や",t:"車掌",s:0,w:2},
+  {k:"ん",t:"無蓋",s:0,w:4},{k:"き",t:"タンク",s:0,w:4},{k:"こ",t:"有蓋",s:0,w:4,snow:1},{k:"た",t:"有蓋",s:0,w:2}];
+function car10(x, y, c){
+  const W = 96, base = y + 58, stripes = id => c.s ? `<g clip-path="url(#${id})">${[...Array(7)].map((_,i)=>`<line x1="${x-4}" y1="${y+8+i*8}" x2="${x+W+4}" y2="${y+8+i*8}" stroke="var(--ink)" stroke-width="2.4"/>`).join("")}</g>` : "";
+  const id = "cc10" + c.k.charCodeAt(0);
+  let body = "", top = y + 14;
+  if (c.t === "有蓋"){ body = `<rect x="${x+4}" y="${y+16}" width="${W-8}" height="40"/>`; top = y + 12;
+    body += `<path d="M${x+2} ${y+17} Q${x+W/2} ${y+6} ${x+W-2} ${y+17}Z"/>`; }
+  else if (c.t === "無蓋"){ body = `<rect x="${x+4}" y="${y+30}" width="${W-8}" height="26"/>`; top = y + 28; }
+  else if (c.t === "タンク"){ body = `<rect x="${x+6}" y="${y+22}" width="${W-12}" height="32" rx="16"/><rect x="${x+W/2-8}" y="${y+14}" width="16" height="9"/>`; top = y + 12; }
+  else { body = `<rect x="${x+12}" y="${y+18}" width="${W-24}" height="38"/><rect x="${x+W/2-12}" y="${y+8}" width="24" height="11"/>`; top = y + 6; }
+  const shape = `<clipPath id="${id}">${body}</clipPath><g fill="var(--sheet)" stroke="var(--ink)" stroke-width="1.6">${body}</g>${stripes(id)}<g fill="none" stroke="var(--ink)" stroke-width="1.6">${body}</g>`;
+  const win = c.t === "車掌" ? `<rect x="${x+16}" y="${y+24}" width="12" height="11" fill="var(--paper)" stroke="var(--ink)"/><rect x="${x+W-28}" y="${y+24}" width="12" height="11" fill="var(--paper)" stroke="var(--ink)"/>` : "";
+  const wx = c.w === 4 ? [x+14,x+30,x+W-30,x+W-14] : [x+22,x+W-22];
+  const wheels = wx.map(cx=>`<circle cx="${cx}" cy="${base+6}" r="7" fill="var(--ink)"/><circle cx="${cx}" cy="${base+6}" r="2" fill="var(--paper)"/>`).join("");
+  const snow = c.snow ? `<path d="M${x+10} ${top+2} q6 -10 14 -3 q6 -9 14 -2 q7 -9 15 -1 q7 -8 14 -1 q6 -6 12 2 Z" fill="var(--paper)" stroke="var(--ink)" stroke-width="1.3"/>` : "";
+  const kana = `<rect x="${x+W/2-13}" y="${base-24}" width="26" height="20" fill="var(--paper)" stroke="var(--ink)" stroke-width="1"/><text x="${x+W/2}" y="${base-9}" text-anchor="middle" font-family="var(--f-display)" font-size="15" fill="var(--ink)">${c.k}</text>`;
+  return `<line x1="${x}" y1="${base}" x2="${x+W}" y2="${base}" stroke="var(--ink)" stroke-width="2"/>${shape}${win}${kana}${wheels}${snow}`;
+}
+const cars10SVG = (()=>{
+  const g = CARS10.map((c,i)=>car10(10 + (i%2)*112, 18 + Math.floor(i/2)*92, c)).join("");
+  const desc = CARS10.map(c=>`${c.k}（${{有蓋:"屋根のある箱の車",無蓋:"屋根のない箱の車",タンク:"丸い胴のタンク車",車掌:"窓のある小さな車掌車"}[c.t]}、${c.s?"しま模様":"無地"}、車輪${c.w}つ${c.snow?"、屋根に綿の雪":""}）`).join("、");
+  return `<svg class="plan" style="max-width:330px" viewBox="0 0 236 386" role="img" aria-label="箱に入っていた木の貨車8両を横から見た絵。2両ずつ4段に並ぶ。上の段の左から順に：${desc}。">
+    <rect x="1" y="1" width="234" height="384" fill="var(--paper)" stroke="var(--line)"/>${g}</svg>`;
+})();
+
+/* 第四章：構内の足跡 */
+const TRK10 = [
+  ["ア",[[200,222],[150,222],[96,150],[90,96]],[148,194]],
+  ["イ",[[76,96],[80,150],[136,240],[200,240]],[88,204]],
+  ["ウ",[[200,164],[120,62]],[150,100]],
+  ["エ",[[122,92],[200,184]],[178,174]],
+  ["オ",[[430,96],[430,158]],[416,110]],
+  ["キ",[[456,158],[456,96]],[442,120]],
+  ["カ",[[482,96],[482,158]],[468,110]]];
+const yard10SVG = (()=>{
+  const prints = TRK10.map(([lab,pts,off])=>{
+    let out = "", segs = [];
+    for (let i=0;i<pts.length-1;i++){ const [x1,y1]=pts[i],[x2,y2]=pts[i+1]; segs.push([x1,y1,x2,y2,Math.hypot(x2-x1,y2-y1)]); }
+    const total = segs.reduce((a,s)=>a+s[4],0); let d = 7;
+    while (d < total - 4){ let r = d, k = 0; while (r > segs[k][4]) { r -= segs[k][4]; k++; }
+      const [x1,y1,x2,y2,L] = segs[k], ux = (x2-x1)/L, uy = (y2-y1)/L, px = x1+ux*r, py = y1+uy*r, a = Math.atan2(uy,ux)*180/Math.PI;
+      out += `<path d="M-3.5 -3.2 L2.5 0 L-3.5 3.2" transform="translate(${px.toFixed(1)} ${py.toFixed(1)}) rotate(${a.toFixed(0)})" fill="none" stroke="var(--ink)" stroke-width="1.5"/>`; d += 13; }
+    return out + `<rect x="${off[0]-8}" y="${off[1]-8}" width="16" height="16" fill="var(--tag)"/><text x="${off[0]}" y="${off[1]+4.5}" text-anchor="middle" font-family="var(--f-display)" font-size="12" fill="var(--tag-ink)">${lab}</text>`;
+  }).join("");
+  return `<div class="grid-wrap" style="margin-top:0"><svg style="display:block;width:520px;max-width:none;height:auto;margin:0 auto" viewBox="0 0 520 300" role="img" aria-label="鳴雪駅の構内図。上が北。南に駅舎があり、西から荷物扱所・待合室・駅長室・売店が並ぶ。駅舎の北に屋根つきのホーム、その北を線路が東西に走る。北西に石炭小屋、北東に除雪車庫、北の中ほどに給水塔。足跡が7本あり、小さな山形（＞）のとがった先が歩いた向き。アは荷物扱所の西の戸から石炭小屋へ、イは石炭小屋から荷物扱所の西の戸へ。ウはホームの西の端から石炭小屋へ、エは石炭小屋からホームの西の端へ。オとカは除雪車庫からホームの東の端へ、キはホームの東の端から除雪車庫へ。">
+    <rect x="1" y="1" width="518" height="298" fill="var(--paper)" stroke="var(--ink)" stroke-width="1.5"/>
+    <line x1="2" y1="134" x2="518" y2="134" stroke="var(--ink)" stroke-width="2"/><line x1="2" y1="146" x2="518" y2="146" stroke="var(--ink)" stroke-width="2"/>
+    ${[...Array(26)].map((_,i)=>`<line x1="${8+i*20}" y1="131" x2="${8+i*20}" y2="149" stroke="var(--muted)" stroke-width="1"/>`).join("")}
+    <rect x="200" y="160" width="300" height="26" fill="var(--line)" stroke="var(--ink)"/><text x="350" y="178" text-anchor="middle" font-family="var(--f-body)" font-size="11" fill="var(--ink)">ホーム（屋根つき）</text>
+    <rect x="200" y="190" width="300" height="64" fill="var(--sheet)" stroke="var(--ink)" stroke-width="2"/>
+    ${[260,370,430].map(x=>`<line x1="${x}" y1="190" x2="${x}" y2="254" stroke="var(--ink)"/>`).join("")}
+    ${[["荷物扱所",230],["待合室",315],["駅長室",400],["売店",465]].map(([t,x])=>`<text x="${x}" y="227" text-anchor="middle" font-family="var(--f-body)" font-size="11" fill="var(--ink)">${t}</text>`).join("")}
+    <line x1="200" y1="222" x2="200" y2="242" stroke="var(--paper)" stroke-width="4"/><text x="196" y="266" text-anchor="end" font-family="var(--f-body)" font-size="10" fill="var(--muted)">西の戸</text>
+    <rect x="40" y="40" width="74" height="50" fill="var(--sheet)" stroke="var(--ink)" stroke-width="2"/><text x="77" y="70" text-anchor="middle" font-family="var(--f-body)" font-size="11" fill="var(--ink)">石炭小屋</text>
+    <rect x="410" y="30" width="96" height="62" fill="var(--sheet)" stroke="var(--ink)" stroke-width="2"/><text x="458" y="66" text-anchor="middle" font-family="var(--f-body)" font-size="11" fill="var(--ink)">除雪車庫</text>
+    <circle cx="262" cy="70" r="18" fill="var(--sheet)" stroke="var(--ink)" stroke-width="2"/><text x="262" y="104" text-anchor="middle" font-family="var(--f-body)" font-size="10" fill="var(--muted)">給水塔</text>
+    <g transform="translate(330 60)"><path d="M0 -26 L7 -6 L0 -10 L-7 -6Z" fill="var(--ink)"/><text y="10" text-anchor="middle" font-family="var(--f-mono)" font-size="11" fill="var(--ink)">N</text></g>
+    ${prints}</svg></div>`;
+})();
+const SNOW10 = [["19:00",40],["20:00",43],["21:00",46],["22:00",48],["23:00",52],["0:00",54],["1:00",55],["2:00",56],["7:00",56]];
+
+const FILE10 = {
+  id:"file10", no:"FILE 10", title:"雪の駅舎の偽金貨", genre:"偽造された金貨", lv:"★★★★★", time:"90〜120分",
+  lede:["鳴雪駅（なるゆきえき）は、山あいの峠のふもとにある、木造の小さな駅だ。待合室のガラスケースには、開業の年に町の人たちがお金を出し合って作った、記念の金貨が12枚並んでいる。来月から駅は無人になり、金貨は鉄道会社の本社へ移されることになっていた。",
+        "11月28日（土）の夜、峠は大雪になり、20時に列車が止まった。乗客たちは駅舎の2階の集会室で夜を明かした。翌朝、本社から来た鑑定士の高梨が金貨を手に取って、首をかしげた。軽い。12枚とも、駅の売店で売っている、金色の記念レプリカにすり替わっていた。",
+        "レプリカの下には、ます目を刷った薄い紙が一枚、広げて置かれていた。紙のすみに、鉛筆で一行。「折って、盤に重ねよ。印は、いつも表に」。"],
+  cast:[["小野寺","駅長。来月で駅を離れる"],["高梨","鑑定士。本社から金貨を調べに来た"],["木暮","除雪係。夜通し雪と戦う"],["春日","駅の売店の店主"],["間宮","町の郷土史家。乗客に昔話を聞かせた"],["片桐","写真家。雪の駅を撮りに来て、足止めされた"]],
+  chapters:[
+  { id:"c1", no:"第一章", title:"折り目のある紙", lv:"難易度 ★★★★★",
+    story:["紙は横に8列、縦に4段のます目で、ところどころに丸い穴があいていた。真ん中には、縦に一本、くっきりした折り目。右上の角の外には、駅の赤い丸印が押してある。","「盤」と呼べるものは、駅に一つしかない。待合室の壁に掛かった、子ども向けの字ならべ盤だ。4段4列の木の札に、ひらがなが一字ずつ書いてある。盤の右上にも、同じ赤い印がある。"],
+    doc:`<span class="tag">資料 1</span><h3>ケースに残されていた紙（広げたところ・表）</h3>
+      ${sheet10SVG}
+      <ul class="legend"><li>黒い丸は穴。穴は紙をつき抜けている。印は紙の表にだけ押してあり、紙の裏には何も書かれていない。</li>
+      <li>紙のます目と、盤の札は、同じ大きさ。紙は薄いが、字が透けて見えるほどではない。</li></ul>
+      <h3 style="margin-top:18px">待合室の字ならべ盤</h3>
+      <div class="figrow">${board10SVG}<p class="memo" style="margin-top:0">折って、盤に重ねよ。<br>印は、いつも表に。<br><small style="font-family:var(--f-body);font-size:12px;color:var(--muted)">（紙のすみの書きこみ）</small></p></div>`,
+    q:"紙が示している場所（もの）は何か？", answers:["ふるいてんびん","古い天秤","てんびん","天秤","ふるいてんびんのひきだし","古い天秤の引き出し","てんびんのひきだし","天秤の引き出し","にもつあつかいじょのてんびん","荷物扱所の天秤","にもつとりあつかいじょのてんびん","荷物取扱所の天秤","ふるいはかり","古いはかり"],
+    hints:["広げた紙をそのまま盤に重ねても、大きさが合いません。折り目で折ると、紙は二枚重なります。盤の字が見えるのは、どんな穴でしょう。それから、折り方は何通りもありますが、書きこみに合うのは一通りだけです。","印が表に出るのは、左半分を裏側へ折って、右半分を上にしたときだけ。このとき右半分の1列目（紙の5列目）の裏には、左半分の4列目が、2列目（6列目）の裏には3列目が重なります。両方に穴があるますだけが、盤の字を見せます。最初の字は「ふ」です。"],
+    reveal:{head:"答え：古い天秤", body:"印を表に出すには、左半分を裏へ折り、右半分を上にするしかない。折ると、紙の左右は鏡に映したように重なる。上の穴と、その裏の穴がそろっていて、向こうが見えるのは7か所。印を盤の印に合わせて重ねると、上の段から、ふ・る・い・て・ん・び・ん。「古い天秤」。左半分を上にして折ると「ばいてんのたな（売店の棚）」と読めるが、そのとき印は裏に回ってしまう。上の半分の穴だけを見て読んでも、字はつながらない。鳴雪駅で古い天秤といえば、駅舎の西の端、荷物扱所の台にある、昔の手荷物を量った天秤だけだ。その引き出しに、一枚のメモが入っていた。"} },
+  { id:"c2", no:"第二章", title:"にじんだ二回目", lv:"難易度 ★★★★★",
+    story:["メモには、天秤の絵が三つ描かれていた。皿の上の丸い印は、1から12の番号をつけた金貨だ。","二つめの絵は、雪がしみたのか、にじんで、天秤がどちらに傾いたのか読めなかった。"],
+    doc:`<span class="tag">資料 2</span><h3>天秤の引き出しのメモ</h3>
+      <p class="memo" style="margin-top:0">十二枚の金貨のうち、一枚だけ、重さの違うものがある。ほかの十一枚の重さは、すべて同じ。<br>この天秤で、三回量った。三回量り終えたとき、違う一枚がどれか、それが重いか軽いかが、ひと通りに決まった。</p>
+      <div class="bal" style="margin-top:14px">${bal10SVG([2,3,5,9],[1,4,10,12],1)}${bal10SVG([3,4,5,9],[2,6,8,11],null)}${bal10SVG([1,4,10,12],[2,6,9,11],-1)}</div>
+      <ul class="legend"><li>左から一回目・二回目・三回目。一回目は右の皿が下がった。二回目は、にじんで読めない。三回目は左の皿が下がった。</li>
+      <li>天秤は古いが、狂いはない。どの回も、皿には4枚ずつのせた。</li></ul>
+      <p class="memo">違う一枚の番号の、ロッカーを開けよ。<br>重い一枚なら東の壁の、軽い一枚なら西の壁の。</p>
+      <p class="note">待合室には、東の壁と西の壁に、1番から12番までのコインロッカーが一組ずつある。</p>`,
+    q:"開けるべきロッカーはどれか？（「東の3番」のように答える）",
+    check:s => /(^|[^0-9])9([^0-9]|$)|九|きゅう/.test(s) && /西|にし/.test(s) && !/東|ひがし/.test(s),
+    hints:["にじんだ二回目の結果は、「左が下がる」「つり合う」「右が下がる」の三つのどれかです。それぞれの場合に、違う一枚の候補（どの番号が、重いか軽いか）がいくつ残るかを数えましょう。","一回目と三回目だけで残る候補は、1が重い・2が軽い・4が重い・9が軽い・10が重い・12が重いの6通りです。二回目がつり合っていれば、二回目の皿にのっていない1・10・12の3通りが残り、一つに決まりません。"],
+    reveal:{head:"答え：西の壁の9番", body:"一回目と三回目に合うのは、1が重い・2が軽い・4が重い・9が軽い・10が重い・12が重いの6通り。二回目が左に傾いたなら「2が軽い」「4が重い」の2通り、つり合ったなら「1・10・12のどれかが重い」の3通りが残り、決まらない。ひと通りに決まるのは、二回目に右の皿が下がったときだけで、そのとき違う一枚は、9番の軽い金貨。軽い一枚だから、西の壁の9番のロッカー。扉の小窓には「使用中」の赤い札が出ていた。駅長の合鍵で開けると、中に、木の箱が一つ入っていた。"} },
+  { id:"c3", no:"第三章", title:"木の貨物列車", lv:"難易度 ★★★★★",
+    story:["箱の中には、待合室の子どもの遊び場に置いてあった、木のおもちゃの貨車が8両。どの車にも、横腹に字が一つ書いてある。2両の屋根には、綿の雪がのせてあった。","箱のふたの裏に、カードが一枚、留めてあった。"],
+    doc:`<span class="tag">資料 3</span><h3>西の壁・9番のロッカー</h3>
+      <div class="grid-wrap" style="margin-top:0"><table class="hb" style="max-width:360px"><tbody>
+      <tr><td style="font-family:var(--f-body);font-size:13px;letter-spacing:0;text-align:left">扉の小窓</td><td style="font-family:var(--f-mono);font-size:14px;letter-spacing:.04em;text-align:left">使用中　11/28 23:10 から</td></tr>
+      <tr><td style="font-family:var(--f-body);font-size:13px;letter-spacing:0;text-align:left">料金</td><td style="font-family:var(--f-body);font-size:13px;text-align:left">300円（100円玉3枚が入っていた）</td></tr></tbody></table></div>
+      <h3 style="margin-top:18px">箱の中の木の貨車</h3>
+      ${cars10SVG}
+      <ul class="legend"><li>有蓋車＝屋根のある箱の車。無蓋車＝屋根のない箱の車。タンク車＝丸い胴の車。車掌車＝窓のある小さな車。</li>
+      <li>しま模様の車と、無地の車がある。車輪は、2つの車と4つの車がある。</li></ul>
+      <h3 style="margin-top:18px">ふたの裏のカード</h3>
+      <p class="memo" style="margin-top:0">六両で、一本の貨物列車を組め。綿の雪をかぶった二両は、使わない。</p>
+      <ol class="clues" style="margin-top:12px">
+        <li>車掌車は、いちばん後ろ。</li>
+        <li>車輪が4つの車を、3両続けてつないではいけない。</li>
+        <li>タンク車は、しま模様の車のすぐ後ろ。</li>
+        <li>2両の有蓋車は、隣り合わない。</li>
+        <li>タンク車は、2両の有蓋車のどちらよりも前。</li></ol>
+      <p class="memo">機関車のすぐ後ろの車から、順に字を読め。</p>`,
+    q:"本物の金貨はどこにあるか？", answers:["せきたんごや","石炭小屋","せきたんこや","せきたんごやのなか","石炭小屋の中","せきたんのなか","石炭の中","せきたんごやのせきたんのなか","石炭小屋の石炭の中","せきたんおきば","石炭置き場"],
+    hints:["まず、雪をかぶった2両を除きます。残る6両の種類・柄・車輪の数を、絵から一つずつ読み取って表にしましょう。条件は、いちばん後ろから決まります。","車掌車「や」が6両目。しま模様の車は「せ」と「ご」の2両です。タンク車「き」は有蓋車より前なので、有蓋車の「ご」のすぐ後ろには置けません。だから「せ」「き」が続きます。あとは、「た」と「ご」を離して、車輪4つが3両続かないように並べます。"],
+    reveal:{head:"答え：石炭小屋", body:"雪をかぶった「う」と「こ」を除いた6両で組む。車掌車「や」が最後。タンク車「き」はしま模様の「せ」か「ご」のすぐ後ろだが、「ご」は有蓋車なので、そのすぐ後ろに「き」を置くと、タンク車が有蓋車より前という決まりに反する。だから「せ・き」の順で、「き」より後ろに有蓋車「た」「ご」と無蓋車「ん」が来る。「せ・き」より前に置けるのは無蓋車「ん」だけ（有蓋車は「き」より後ろ）だが、そうすると残る「た」と「ご」が隣り合ってしまう。だから「せ・き」が先頭。残る3・4・5両目は、「た」と「ご」を離して「た・ん・ご」か「ご・ん・た」。後のほうは、車輪4つの「き・ご・ん」が3両続くのでだめ。読むと、せ・き・た・ん・ご・や。「石炭小屋」。構内の北西、待合室のストーブの石炭をためておく小屋の、石炭の山の中から、茶筒に入った、ケースの金貨12枚が出てきた。"} },
+  { id:"c4", no:"第四章", title:"足跡に積もった雪", lv:"難易度 ★★★★★",
+    story:["石炭小屋のまわりの雪には、足跡が残っていた。零課は29日の朝7時、構内の足跡をすべて図に写し、足跡の底に積もった雪の深さを測った。","雪は28日の夜通し降りつづき、29日の2時にやんだ。"],
+    doc:`<span class="tag">資料 4</span><h3>構内の足跡（11月29日 7:00）</h3>
+      ${yard10SVG}
+      <ul class="legend"><li>足跡の小さな山形（＞）は、とがった先がつま先の向き。足跡の線は、すべて一人ずつが一度に歩いたもの。</li>
+      <li>ホームには屋根があり、雪は積もっていない。ホームの上には足跡が残らない。</li></ul>
+      <div class="grid-wrap"><table class="hb" style="max-width:420px"><thead><tr><th>足跡</th>${["ア","イ","ウ","エ","オ","カ","キ"].map(a=>`<th style="font-family:var(--f-display);font-size:15px;color:var(--ink)">${a}</th>`).join("")}</tr></thead><tbody>
+      <tr><td style="font-family:var(--f-body);font-size:12px;letter-spacing:0;color:var(--muted);padding:8px 4px">底の雪</td>${[7,5,12,11,10,4,6].map(b=>`<td style="font-size:15px;padding:8px 4px">${b}<small style="font-size:10px">cm</small></td>`).join("")}</tr></tbody></table></div>
+      <div class="grid-wrap"><table class="hb" style="max-width:300px"><thead><tr><th>時刻</th><th>積雪計（地面からの雪の深さ）</th></tr></thead><tbody>
+      ${SNOW10.map(([a,b])=>`<tr><td style="font-size:15px;letter-spacing:.04em">${a}</td><td style="font-size:15px">${b} cm</td></tr>`).join("")}</tbody></table></div>
+      <ul class="legend"><li>積雪計は駅舎の南の庭にある。降った雪は、踏まれなければ沈まないものとする。</li>
+      <li>足跡の底は、踏み固められて平ら。底に積もった雪は、足跡がついたあとに降った雪。どの足跡も、端から端まで同じ深さだった。</li>
+      <li>表の時刻と時刻のあいだは、雪は同じ速さで降ったものとする。</li>
+      <li>28日の21:30、待合室のケースの金貨が本物であることを、小野寺と片桐が確かめている（片桐の写真の時刻も21:30）。</li></ul>`,
+    q:"金貨を石炭小屋へ運んだ人物が、駅舎を出たのは何時何分で、駅舎に戻ったのは何時何分か？（「1時10分と1時40分」のように答える）",
+    check:s => { const x = s.replace(/ごご|午後/g,"").replace(/(\d+)(じ|時)(\d+)(ふん|ぷん|分)?/g,"$1:$3").replace(/(\d+)(じ|時)(ちょうど)?/g,"$1:00");
+      const m = x.match(/\d{1,2}:\d{2}/g); if (!m || m.length !== 2) return false;
+      const v = m.map(t=>{ const [h,mm] = t.split(":").map(Number); return (h%12)*60+mm; }).sort((a,b)=>a-b); return v[0] === 615 && v[1] === 645; },
+    hints:["足跡の底の雪は、足跡がついてから朝までに降った雪です。積雪計の表の差から、それぞれの1時間に何cm降ったかを出しましょう。それから、どの足跡が石炭小屋への往きと帰りなのか、図のつま先の向きで組にします。","朝の積雪は56cm。底に7cm積もった足跡は、積雪が49cmだったときについたもの。22時は48cm、23時は52cmなので、そのあいだは15分に1cmずつ降っています。石炭小屋へ行き来した足跡は2組ありますが、片方は金貨がまだケースにあった時刻のものです。"],
+    reveal:{head:"答え：22時15分と22時45分", body:"積雪計の差から、1時間に降った雪は、19時台3cm、20時台3cm、21時台2cm、22時台4cm、23時台2cm、0時台1cm、1時台1cm。足跡の底の雪から、足跡のついた時刻を逆算すると、ア22:15、イ22:45、ウ20:20、エ20:40、オ21:00、カ23:00、キ22:30。石炭小屋へ行き来したのは、ウとエ（ホームの西の端から、20:20〜20:40）と、アとイ（荷物扱所の西の戸から、22:15〜22:45）の2組。21:30にはまだ金貨はケースにあったので、ウ・エは金貨と関係がない。金貨を運んだ人物は、22時15分に荷物扱所の西の戸から出て、22時45分に戻った。"} }
+  ],
+  final:{ id:"fin", no:"最終章", title:"雪のやまない夜", lv:"難易度 ★★★★★",
+    story:["金貨は戻った。だが、誰がすり替えたのかは分からない。その夜、駅舎に泊まった職員と関係者は5人。乗客8人は、2階の集会室で夜を明かした。","零課は5人から、28日の夜の動きを聞き取った。"],
+    doc:`<span class="tag">資料 5</span><h3>分かっていること</h3>
+      <ol class="clues">
+        <li>ケースの紙、天秤のメモ、ロッカーの箱は、どれも金貨をすり替えた人が、28日の夜に一人で用意したもの。天秤で金貨を量り、メモを引き出しに入れたのも、その夜。</li>
+        <li>荷物扱所は、夜はふだん誰も使わない。その夜、荷物扱所に入ったと話す人はいない。</li>
+        <li>乗客の一人の話。「21時40分ごろから22時ごろまで、階段の窓から見下ろすと、荷物扱所の戸のすきまから明かりがもれていました」。</li>
+        <li>「証言」とある時間は、確かにその場所にいた。「本人の話だけ」の時間は、誰も姿を見ていない。</li>
+        <li>すり替えたのは5人のうちの一人。</li></ol>
+      <h3 style="margin-top:20px">28日の夜の5人</h3>
+      <ul class="testimony">
+        <li><b>小野寺</b><span>21:30 待合室で、片桐と金貨を確かめる（片桐が証言）。<br>21:35〜22:00 駅長室で一人、日報を書く（本人の話だけ）。<br>22:00〜23:00 宿直室で一人、仮眠（本人の話だけ）。<br>23:00〜0:30 駅長室で木暮と除雪の打ち合わせ（木暮が証言）。<br>「20時すぎに、ストーブの石炭を小屋まで取りに行きました」。</span></li>
+        <li><b>木暮</b><span>21:00〜22:30 ホームの除雪（集会室の窓から乗客が見ていた）。<br>22:30〜23:00 除雪車庫で一人、機械の手入れ（本人の話だけ）。<br>23:00〜0:30 駅長室で小野寺と打ち合わせ（小野寺が証言）。</span></li>
+        <li><b>春日</b><span>21:00〜22:00 売店で一人、売上の勘定（本人の話だけ）。<br>22:00〜23:00 2階の集会室で、乗客に毛布とお茶を配る（乗客が証言）。<br>23:00〜23:40 売店で一人、片づけ（本人の話だけ）。</span></li>
+        <li><b>間宮</b><span>21:00〜22:10 集会室で、乗客に町の昔話をする（乗客が証言）。<br>22:10〜23:30 宿直室の隣の小部屋で一人、本を読む（本人の話だけ）。</span></li>
+        <li><b>片桐</b><span>21:30 待合室で、小野寺と金貨を撮る（小野寺が証言）。<br>21:35〜23:30 2階の客間で一人（本人の話だけ）。「窓から、雪の駅を撮っていました。22時半ごろには雪がやんで、星が出ていたので、何枚も撮りました」。</span></li></ul>`,
+    q:"金貨をすり替えたのは誰か？", answers:["かたぎり","片桐"],
+    hints:["すり替えた人が、その夜いたはずの場所と時間は、一つではありません。第一章で分かった天秤のある部屋、第二章で分かったロッカー、第四章で分かった外の道。それぞれの時刻を示す手がかりが、資料のどこかにあります。","荷物扱所に明かりがあったのは21:40〜22:00。外にいたのは22:15〜22:45（第四章）。ロッカーが使われはじめたのは23:10（第三章の、扉の小窓）。この三つの時間のすべてで、誰にも姿を見られていない人を探しましょう。"],
+    reveal:{head:"答え：片桐", body:"すり替えた人は、21:40〜22:00に荷物扱所で天秤を使い（第一章で天秤の場所、乗客の話で明かりの時刻）、22:15〜22:45に荷物扱所の西の戸から石炭小屋へ行き来し（第四章）、23:10に西の壁の9番のロッカーに箱を入れた（第二章でロッカー、第三章で小窓の時刻）。木暮は21時から22時半までホームにいて外れる。間宮は22:10まで集会室、春日は22時から23時まで集会室にいた。小野寺は23時から木暮と一緒で、23:10にロッカーへ行けない。三つの時間すべてで一人だったのは、片桐だけ。片桐の話も、嘘だった。積雪計では、22時から23時は、一晩でいちばん強く雪が降った1時間（4cm）。22時半に雪がやんで星が出ていたはずがない。そのころ片桐は、雪の中を石炭小屋から戻るところだった。"} },
+  ending:`<h3>真相</h3><p>片桐は、鳴雪駅のある町で生まれ育った。写真家になってからも、毎年冬になると駅を訪れ、ケースの12枚の金貨を撮ってきた。今年の秋、古い写真と見比べていて、片桐は気づいた。9番の金貨だけ、縁のぎざぎざの数が、四十年前の写真と違っている。</p><p>金貨は来月、本社へ移され、売りに出されることが決まっていた。売られてしまえば、9番が本物かどうか、誰も確かめなくなる。片桐は、9番のことを、握りつぶされない形で知らせたかった。</p><p>28日の夜、列車が止まって駅に泊まることになった片桐は、21時30分に駅長と金貨を撮ったあと、21時40分、荷物扱所の古い天秤で本物の12枚を量った。9番は、確かに軽かった。22時、駅長が宿直室へ移ったすきに、駅長室の鍵箱からケースの鍵を借り、暗い待合室で、12枚を、去年まとめて買っておいた売店のレプリカとすり替えた。22時15分、雪の中を石炭小屋へ渡り、茶筒に入れた金貨を石炭の山に埋めた。23時10分、子どもの遊び場の木の貨車を箱に詰め、西の9番のロッカーに入れた。翌朝、鑑定士が偽物に気づけば、必ず誰かがこの紙を折り、天秤のメモを読み、9番という数にたどりつく。</p><p>誤算は、雪だった。一晩じゅう降りつづいた雪は、片桐の足跡の底にも、時刻を刻むように積もっていった。</p><p>高梨が本物の12枚を調べると、9番だけは、金をうすく張った銅だった。いつ、誰がすり替えたのかは、まだ分かっていない。本社は金貨を売るのをやめ、9番の行方を調べることにした。12枚は、鳴雪駅の待合室に戻されている。</p><p>FILE 10、解決。おつかれさまでした、捜査官。</p>`
+};
+
+const FILES = [FILE01, FILE02, FILE03, FILE04, FILE05, FILE06, FILE07, FILE08, FILE09, FILE10];
+const NEXT = { no:"FILE 11", title:"氷上祭りの消えた王冠", genre:"盗まれた王冠", date:"2026-12-06T10:00:00+09:00" };
 
 /* ============ 本日の小謎 ============ */
 const DAILY = [
@@ -1772,7 +1979,14 @@ const DAILY = [
   { q:"正方形を縦横それぞれ3等分して、9つの小さな正方形のマスにした図がある。この図の中に、大きさの違うものも含めて正方形はいくつある？", a:["14","14個"], ex:"1マスの正方形が9個、2×2マスが4個、3×3マスが1個。合わせて14個です。" },
   { q:"赤・青・黄の3つの箱のどれか1つに宝がある。赤「宝はこの箱にある」　青「宝は赤の箱にない」　黄「宝は青の箱にない」。本当のことが書いてある箱が1つだけなら、宝はどの箱？", a:["青","あお","青の箱","あおのはこ","青い箱","あおいはこ"], ex:"宝が青なら、本当なのは青の札だけ。赤や黄だと、本当の札が2つになってしまいます。" },
   { q:"□に共通して入る漢字1字は？　流□・□座・彗□・□空", a:["星","ほし","せい"], ex:"流星・星座・彗星・星空です。" },
-  { q:"うるう年ではない年の2月1日が月曜日。その年の3月で、最初の月曜日は何日？", a:["1日","1","3月1日","ついたち","いちにち"], ex:"平年の2月は28日（ちょうど4週間）なので、3月1日も月曜日です。" }
+  { q:"うるう年ではない年の2月1日が月曜日。その年の3月で、最初の月曜日は何日？", a:["1日","1","3月1日","ついたち","いちにち"], ex:"平年の2月は28日（ちょうど4週間）なので、3月1日も月曜日です。" },
+  { q:"次に入る数は？　2、5、10、17、26、□", a:["37"], ex:"1×1＋1、2×2＋1、3×3＋1……と続きます。6×6＋1で37。" },
+  { q:"「ゆたきたまたつたり」。たぬきのメモが示す冬の行事は？", a:["ゆきまつり","雪祭り","雪まつり","雪祭"], ex:"「た」を抜くと、ゆきまつり。" },
+  { q:"2026年11月29日は日曜日。2026年12月の日曜日の日付を全部たすと、いくつ？", a:["66"], ex:"12月の日曜日は6日・13日・20日・27日。たすと66です。" },
+  { q:"正午から午後6時までのあいだに、時計の長針と短針がちょうど反対向き（一直線）になるのは何回？（正午と午後6時ちょうどは数えない）", a:["5","5回"], ex:"反対向きになるのは12時32分台、1時38分台、2時43分台、3時49分台、4時54分台の5回。次は6時ちょうどなので数えません。" },
+  { q:"見た目が同じ8枚の金貨のうち、1枚だけが軽い偽物。天秤を使って、どの場合でも必ず偽物を見つけるには、最少で何回量ればよい？", a:["2","2回"], ex:"3枚・3枚・2枚に分け、3枚どうしを量る。傾けば軽い側の3枚から1枚ずつ、つり合えば残りの2枚を量れば、2回で見つかります。" },
+  { q:"□に共通して入る漢字1字は？　□国・□山・□原・初□", a:["雪","ゆき","せつ"], ex:"雪国・雪山・雪原・初雪です。" },
+  { q:"各位の数字をたすと6、かけても6になる3けたの数のうち、いちばん大きい偶数は？", a:["312"], ex:"使える数字は1・2・3だけ。偶数にするには一の位が2で、残りを大きい順に並べて312。" },
 ];
 function jstDay(t = Date.now()){ return Math.floor((t + 9*3600e3) / 86400e3); }
 function dayLabel(d){ const x = new Date(d*86400e3); return `${x.getUTCFullYear()}.${String(x.getUTCMonth()+1).padStart(2,"0")}.${String(x.getUTCDate()).padStart(2,"0")}`; }
